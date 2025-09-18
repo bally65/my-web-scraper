@@ -1,0 +1,34 @@
+services:
+  scraper:
+    # 使用當前目錄的 Dockerfile 來建置映像檔
+    build: .
+    # 為容器指定一個好記的名稱
+    container_name: go-web-scraper
+    # 將主機的 8080 埠映射到容器的 8080 埠，以便訪問儀表板
+    ports:
+      - "8080:8080"
+    volumes:
+      # 1. 使用命名磁碟區來持久化資料
+      # 將名為 'scraper-data' 的磁碟區掛載到容器的 /app 工作目錄。
+      # crawler.db 和 crawler.log 將會被寫入此處，並在容器重啟後保留。
+      - scraper-data:/app
+
+      # 2. (可選) 掛載本地設定檔以方便修改
+      # 如果您想在不重新建置映像檔的情況下修改設定，可以取消下面幾行的註解。
+      # 本地檔案會覆蓋映像檔中的預設檔案。':ro' 表示唯讀。
+      # - ./config.yaml:/app/config.yaml:ro
+      # - ./urls.txt:/app/urls.txt:ro
+
+    # 設定容器的重啟策略
+    restart: unless-stopped
+
+    # 增加健康檢查，定期請求 /health 端點
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+# 在此處定義上面 service 中使用的命名磁碟區
+volumes:
+  scraper-data:

@@ -1,0 +1,55 @@
+# 爬蟲設定檔
+
+# 最大抓取深度 (0 代表只抓取初始頁面)
+maxDepth: 1
+
+# 同時運行的工人數量
+workers: 5
+
+# 包含起始 URL 的檔案路徑
+urlsFile: "urls.txt"
+
+# 只抓取在此期間之後修改過的頁面 (例如 '24h', '7d')，留空則不啟用
+ifModifiedSince: ""
+
+# 包含 User-Agent 的檔案路徑
+userAgentsFile: "user_agents.txt"
+
+# 包含代理伺服器 URL 的檔案路徑
+proxyFile: "proxies.txt"
+
+# 每個請求之間的最小隨機延遲 (例如 '500ms', '1s')
+minDelay: 0s
+
+# 每個請求之間的最大隨機延遲 (例如 '2s')
+maxDelay: 0s
+
+# 將抓取失敗的 URL 寫入此檔案，留空則不啟用
+failedURLsFile: ""
+
+# 在抓取失敗時將任務重新放回佇列
+requeueFailed: false
+
+# 每個失敗任務的最大重新入隊次數
+maxRequeues: 3
+
+# 日誌級別 (debug, info, warn, error)
+logLevel: "info"
+
+# 資料庫檔案路徑
+databasePath: "crawler.db"
+
+# 內容提取規則
+# key 是你想要的欄位名，value 是一個物件，包含：
+#   selector: CSS 選擇器
+#   attr: (可選) 要提取的 HTML 屬性。如果留空，則提取元素的文字內容。
+extractionRules:
+  title:
+    selector: "title"
+
+# 需要使用瀏覽器渲染 (執行 JavaScript) 的 URL 模式 (支援 glob 格式)
+jsRenderPatterns:
+  # - "*wikipedia.org*" # 範例：所有 wikipedia.org 的子網域和路徑
+
+# JavaScript 渲染的等待超時時間
+jsRenderTimeout: 5s

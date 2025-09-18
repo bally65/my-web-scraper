@@ -1,0 +1,8 @@
+https://golang.google.cn/
+https://www.rust-lang.org/
+https://www.python.org/
+https://developer.mozilla.org/zh-TW/
+https://www.typescriptlang.org/
+https://zh.wikipedia.org/wiki/Go
+https://this-is-a-fake-url-to-test-errors.com/
+http://httpstat.us/503
